@@ -1,9 +1,19 @@
 import ContactBtn from "@/app/components/buttons/ContactBtn";
 import TeamBtn from "@/app/components/buttons/TeamBtn";
+import { createMeta } from "@/app/utils/createMeta";
 import { FinalCtaData, FounderData, ServiceBullet } from "@/app/utils/types";
 import { TrendingUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "about",
+    namespace: "about.meta",
+  });
+}
 
 export default async function page() {
   const t = await getTranslations("about");

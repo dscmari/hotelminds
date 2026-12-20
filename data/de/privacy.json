@@ -1,18 +1,20 @@
 {
+  "meta": {
+    "title": "Datenschutzerklärung | HotelMinds",
+    "description": "How HotelMinds UG (haftungsbeschränkt) processes personal data on hotelminds.io. Wie die HotelMinds UG (haftungsbeschränkt) personenbezogene Daten auf hotelminds.io verarbeitet."
+  },
   "headline": "Datenschutz",
   "controller": {
     "headline": "1. Verantwortlicher",
     "intro": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
-    "infos": 
-      [
-        "HotelMinds UG (haftungsbeschränkt)",
-        "Leopoldstraße 31",
-        "80802 München",
-        "Deutschland",
-        "Vertreten durch den Geschäftsführer Cristian Pop",
-        "E-Mail: hello@hotelminds.io",
-        "Telefon: +49 179 1769307"
-      
+    "infos": [
+      "HotelMinds UG (haftungsbeschränkt)",
+      "Leopoldstraße 31",
+      "80802 München",
+      "Deutschland",
+      "Vertreten durch den Geschäftsführer Cristian Pop",
+      "E-Mail: hello@hotelminds.io",
+      "Telefon: +49 179 1769307"
     ]
   },
   "hosting": {

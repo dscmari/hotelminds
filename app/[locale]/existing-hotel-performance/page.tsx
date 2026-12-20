@@ -14,8 +14,13 @@ import {
 } from "@/app/utils/types";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata() {
-  return createMeta("existingHotelPerformance.meta");
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "existingHotelPerformance",
+    namespace: "existingHotelPerformance.meta",
+  });
 }
 
 export default async function page() {

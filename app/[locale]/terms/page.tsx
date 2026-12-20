@@ -1,3 +1,4 @@
+import { createMeta } from "@/app/utils/createMeta";
 import { getTranslations } from "next-intl/server";
 
 type TermSection = {
@@ -5,6 +6,15 @@ type TermSection = {
   title: string;
   clauses: string[];
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "terms",
+    namespace: "terms.meta",
+  });
+}
 
 export default async function TermsPage() {
   const t = await getTranslations("terms");

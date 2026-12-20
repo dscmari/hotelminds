@@ -1,5 +1,15 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { createMeta } from "@/app/utils/createMeta";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "team",
+    namespace: "team.meta",
+  });
+}
 
 export default async function page() {
   const t = await getTranslations("team")

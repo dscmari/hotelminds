@@ -12,8 +12,13 @@ import {
 } from "@/app/utils/types";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata() {
-  return createMeta("preOpening.meta");
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "preOpening",
+    namespace: "preOpening.meta",
+  });
 }
 
 export default async function page() {

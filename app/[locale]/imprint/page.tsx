@@ -1,6 +1,16 @@
+import { createMeta } from "@/app/utils/createMeta";
 import { getTranslations } from "next-intl/server";
 
 type ImprintSection = { header: string; lines: string[] };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "imprint",
+    namespace: "imprint.meta",
+  });
+}
 
 export default async function Page() {
   const t = await getTranslations("imprint");

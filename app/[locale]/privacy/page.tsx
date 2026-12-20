@@ -1,4 +1,14 @@
+import { createMeta } from "@/app/utils/createMeta";
 import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return createMeta({
+    locale,
+    page: "privacy",
+    namespace: "privacy.meta",
+  });
+}
 
 export default async function Page() {
   const t = await getTranslations("privacy");

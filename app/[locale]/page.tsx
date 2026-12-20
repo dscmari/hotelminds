@@ -24,9 +24,9 @@ import { createMeta } from "../utils/createMeta";
 import ExistingHotelBtn from "../components/buttons/ExistingHotelBtn";
 import AboutBtn from "../components/buttons/AboutBtn";
 
-export async function generateMetadata() {
-  return createMeta("home.meta");
-}
+// export async function generateMetadata() {
+//   return createMeta("home.meta");
+// }
 
 export default async function Home() {
   const t = await getTranslations("home");

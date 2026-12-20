@@ -1,17 +1,20 @@
 {
+  "meta": {
+    "title": "Privacy Policy | HotelMinds",
+    "description": "How HotelMinds UG (haftungsbeschränkt) processes personal data on hotelminds.io. Wie die HotelMinds UG (haftungsbeschränkt) personenbezogene Daten auf hotelminds.io verarbeitet."
+  },
   "headline": "Privacy",
   "controller": {
     "headline": "1. Controller",
     "intro": "The controller responsible for the processing of personal data on this website is:",
     "infos": [
-        "HotelMinds UG (haftungsbeschränkt)",
-        "Leopoldstraße 31",
-        "80802 Munich",
-        "Germany",
-        "Represented by Managing Director Cristian Pop",
-        "Email: hello@hotelminds.io",
-        "Phone: [German number to come]"
-      
+      "HotelMinds UG (haftungsbeschränkt)",
+      "Leopoldstraße 31",
+      "80802 Munich",
+      "Germany",
+      "Represented by Managing Director Cristian Pop",
+      "Email: hello@hotelminds.io",
+      "Phone: [German number to come]"
     ]
   },
   "hosting": {
