@@ -13,8 +13,13 @@ import {
   ServiceBullet,
 } from "@/app/utils/types";
 import { getTranslations } from "next-intl/server";
+import { type Locale } from "@/app/utils/paths";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   return createMeta({
     locale,
@@ -23,7 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function page() {
+export default async function page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const heroExistingHotelPerformance = await getTranslations(
     "existingHotelPerformance",
   );
@@ -42,9 +51,57 @@ export default async function page() {
   const contactBtnData = {
     text: contactBtn("text"),
   };
+
+  const DESCRIPTION: Record<Locale, string> = {
+    en: "Improve hotel revenue management, pricing, booking platforms and direct sales with hands-on strategy and implementation from HotelMinds.",
+    de: "HotelMinds optimiert Revenue Management, Preisstrategie, Buchungsplattformen und Direktvertrieb für unabhängige Hotels im DACH-Markt.",
+  };
+  const NAME: Record<Locale, string> = {
+    en: "Hotel Revenue Management & Distribution",
+    de: "Revenue Management & Hotelvertrieb",
+  };
+  const SERVICE_TYPE: Record<Locale, string> = {
+    en: " Hotel revenue management consulting",
+    de: "Revenue-Management-Beratung für Hotels",
+  };
+
+  const AUDIENCE_TYPE: Record<Locale, string> = {
+    en: "Independent hotels",
+    de: "Unabhängige Hotels",
+  };
+  
+  const { locale } = await params;
+  const l = locale as Locale;
+
+  const serviceJsonLd = (locale: Locale) => {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `https://www.hotelminds.io/${l}/pre-opening/#service`,
+      name: NAME[locale],
+      serviceType: SERVICE_TYPE[locale],
+      description: DESCRIPTION[locale],
+      url: `https://www.hotelminds.io/${l}/pre-opening/`,
+      provider: { "@id": "https://www.hotelminds.io/#organization" },
+      areaServed: ["DE", "AT", "CH"],
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: AUDIENCE_TYPE[locale],
+      },
+    };
+  };
+
   return (
     <div>
-      <Hero data={hero} contactBtn={contactBtnData} className="bg-linear-to-br from-[var(--color-offwhite)] via-[var(--color-gold)] to-[var(--color-offwhite)]" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(l)) }}
+      />
+      <Hero
+        data={hero}
+        contactBtn={contactBtnData}
+        className="bg-linear-to-br from-[var(--color-offwhite)] via-[var(--color-gold)] to-[var(--color-offwhite)]"
+      />
       <section className="px-4 md:px-16 lg:px-32 pt-16 md:pt-32 md:py-24">
         <ServicesOverview
           data={{

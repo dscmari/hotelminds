@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.hotelminds.io";
+export const SITE_URL = "https://www.hotelminds.io/";
 
 export const locales = ["de", "en"] as const;
 export type Locale = (typeof locales)[number];

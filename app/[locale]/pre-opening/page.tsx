@@ -4,15 +4,21 @@ import SixBoxLayout from "@/app/components/layouts/SixBoxLayout";
 import Subservices from "@/app/components/layouts/Subservices";
 import Process from "@/app/components/Process";
 import { createMeta } from "@/app/utils/createMeta";
+import { type Locale } from "@/app/utils/paths";
 import {
   AreasData,
   FinalCtaData,
   HeroData,
   ProcessData,
 } from "@/app/utils/types";
+import { useLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   return createMeta({
     locale,
@@ -21,7 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function page() {
+export default async function page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const t = await getTranslations("preOpening");
   const heroData = t.raw("hero") as HeroData;
   const servicesData = t.raw("services") as AreasData;
@@ -33,8 +43,51 @@ export default async function page() {
     text: contactBtn("text"),
   };
 
+  const DESCRIPTION: Record<Locale, string> = {
+    en: "Commercial pre-opening consulting for hotels: pricing, revenue management, PMS, booking channels, direct sales and technology setup before launch.",
+    de: "HotelMinds begleitet Hotel-Neueröffnungen und Re-Openings bei Preisstrategie, Revenue Management, Systemen, Buchungsplattformen und Direktvertrieb.",
+  };
+  const NAME: Record<Locale, string> = {
+    en: "Hotel Pre-Opening Consulting",
+    de: "Pre-Opening Beratung für Hotels",
+  };
+  const SERVICE_TYPE: Record<Locale, string> = {
+    en: "Hotel pre-opening consulting",
+    de: "Hotel-Pre-Opening-Beratung",
+  };
+
+  const AUDIENCE_TYPE: Record<Locale, string> = {
+    en: "Independent hotels",
+    de: "Unabhängige Hotels",
+  };
+  const { locale } = await params;
+  const l = locale as Locale;
+
+  const serviceJsonLd = (locale: Locale) => {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `https://www.hotelminds.io/${l}/pre-opening/#service`,
+      name: NAME[locale],
+      serviceType: SERVICE_TYPE[locale],
+      description: DESCRIPTION[locale],
+      url: `https://www.hotelminds.io/${l}/pre-opening/`,
+      provider: { "@id": "https://www.hotelminds.io/#organization" },
+      areaServed: ["DE", "AT", "CH"],
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType: AUDIENCE_TYPE[locale],
+      },
+    };
+  };
+
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(l)) }}
+      />
       <Hero
         data={heroData}
         contactBtn={contactBtnData}
@@ -48,9 +101,7 @@ export default async function page() {
             <h1>{servicesData.headline}</h1>
             <p className="lg:pt-4">{servicesData.bullets[0].text}</p>
           </div>
-          <ContactBtn
-            className="hidden lg:flex md:w-64 lg:mt-12 xl:mt-0 3xl:mt-12 dark:bg-gold"
-          />
+          <ContactBtn className="hidden lg:flex md:w-64 lg:mt-12 xl:mt-0 3xl:mt-12 dark:bg-gold" />
         </article>
         <SixBoxLayout boxes={servicesData.bullets} />
       </section>
