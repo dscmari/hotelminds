@@ -30,17 +30,17 @@
   },
   "existingHotelBtn": {
     "text": "Mehr erfahren",
-    "link": "/bestehende-hotels/",
+    "link": "/de/bestehende-hotels/",
     "description": "über unsere Strategie für bestehende Hotels."
   },
   "preOpeningBtn": {
     "text": "Mehr erfahren",
-    "link": "/pre-opening/",
+    "link": "/de/pre-opening/",
     "description": "über unsere pre-opening Strategie im Vorfeld der Hoteleröffnung."
   },
   "aboutBtn": {
     "text": "Mehr erfahren",
-    "link": "/about/",
+    "link": "/de/about/",
     "description": "über HotelMinds."
   },
   "contactBtn": {
