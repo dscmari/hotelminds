@@ -118,8 +118,8 @@ export default function Footer({ className }: Props) {
                     e === "Home"
                       ? `/${locale}/`
                       : e === "Über Uns" || e === "About Us"
-                        ? "/about/"
-                        : `/${e.toLowerCase().replace(/\s+/g, "-")}/`
+                        ? `/${locale}/about/`
+                        : `/${locale}/${e.toLowerCase().replace(/\s+/g, "-")}/`
                   }
                   className="underline cursor-pointer"
                 >
