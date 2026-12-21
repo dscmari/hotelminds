@@ -130,13 +130,13 @@ export default function Footer({ className }: Props) {
           </div>
 
           <div className="pt-4 flex flex-col lg:flex-row lg:justify-end gap-2 lg:gap-8">
-            <Link href={`/terms/`} className="underline">
+            <Link href={` ${locale === "de" ? "/de/agb/" : "/en/terms/"}`} className="underline">
               {footerData.agb}
             </Link>
-            <Link href={"/privacy/"} className="underline">
+            <Link href={` ${locale === "de" ? "/de/datenschutz/" : "/en/privacy/"}`} className="underline">
               {footerData.privacy}
             </Link>
-            <Link href={"/imprint/"} className="underline">
+            <Link href={` ${locale === "de" ? "/de/impressum/" : "/en/imprint/"}`} className="underline">
               {footerData.imprint}
             </Link>
           </div>

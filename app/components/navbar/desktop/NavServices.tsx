@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 
 type Props = {
   data?: string[];
@@ -15,11 +16,12 @@ const NavServices = ({ data }: Props) => {
     data?.[1] === "Existing Hotel Performance"
       ? "/icons/preOpening_en.png"
       : "/icons/preOpening_de.png";
+    const locale = useLocale();  
   return (
     <div>
       <div className="flex">
         <Link
-          href={`/${data?.[1].toLowerCase().replace(/\s+/g, "-")}/`}
+          href={`/${locale}/${data?.[1].toLowerCase().replace(/\s+/g, "-")}/`}
           className="flex-1 border-r border-offwhite/50"
         >
           <Image
@@ -32,7 +34,7 @@ const NavServices = ({ data }: Props) => {
           />
         </Link>
         <Link
-          href={`/${data?.[2].toLowerCase().replace(/\s+/g, "-")}/`}
+          href={`/${locale}/${data?.[2].toLowerCase().replace(/\s+/g, "-")}/`}
           className="flex-1 border-l border-offwhite/50"
         >
           <Image

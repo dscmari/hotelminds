@@ -8,7 +8,6 @@ import LanguageSwitcher from "../LanguageSwitcher";
 import { useScrolled } from "@/app/hooks/useScrolled";
 import ContactBtn from "../buttons/ContactBtn";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
 
 type Props = {
   className?: string;

@@ -6,6 +6,7 @@ import NavPricing from "./NavPricing";
 import NavReferences from "./NavReferences";
 import NavContent from "./NavContent";
 import NavServices from "./NavServices";
+import { useLocale } from "next-intl";
 
 type Props = {
   data: string[];
@@ -14,6 +15,7 @@ type Props = {
 const Tabs = ({ data }: Props) => {
   const [selected, setSelected] = useState<number | null>(null);
   const [dir, setDir] = useState<null | "l" | "r">(null);
+  const locale = useLocale()
 
   const handleSetSelected = (val: number | null) => {
     if (typeof selected === "number" && typeof val === "number") {
@@ -32,7 +34,7 @@ const Tabs = ({ data }: Props) => {
     {
       title: data[3],
       Component: NavReferences,
-      link: `${`/about/`}`,
+      link: `${`/${locale}/about/`}`,
     },
     {
       title: data[4],
