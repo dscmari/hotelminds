@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
 import { pages, locales, pageUrl, type PageKey } from "@/app/utils/paths";
 
+const EXCLUDED_KEYS = new Set<PageKey>(["team"]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const keys = Object.keys(pages) as PageKey[];
+  const keys = (Object.keys(pages) as PageKey[]).filter(
+    (key) => !EXCLUDED_KEYS.has(key)
+  );
 
   return keys.flatMap((key) =>
     locales.map((locale) => ({

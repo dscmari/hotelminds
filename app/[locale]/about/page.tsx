@@ -75,10 +75,10 @@ export default async function page() {
               <p>{founderData.text_2}</p>
               <p>{founderData.text_3}</p>
             </div>
-            <TeamBtn
+            {/* <TeamBtn
               className="mx-auto lg:mx-0 bg-gold mt-8"
               text={teamBtn("text")}
-            />
+            /> */}
           </div>
           <div className="sm:px-4 md:px-0">
             <Image
