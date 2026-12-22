@@ -13,14 +13,14 @@ type Props = {
   className?: string;
 };
 
-export default function Navbar({ className}: Props) {
+export default function Navbar({ className }: Props) {
   const navbar = useTranslations("components.navbar");
   const bullets = navbar.raw("bullets") as string[];
   const mobileNavlinks = bullets.slice(0, 5);
   const isScrolled = useScrolled(50);
 
   const [showMenu, setShowMenu] = useState(false);
-  const locale = useLocale()
+  const locale = useLocale();
 
   const toggleMenu = () => {
     toggleX();
@@ -73,22 +73,22 @@ export default function Navbar({ className}: Props) {
           >
             <div className="flex flex-col justify-between gap-4">
               <div className="flex flex-col items-end  gap-4 pt-12 pb-4 font-semibold ">
-                {mobileNavlinks?.map((bullet: string, index: number) => (
+                {mobileNavlinks?.filter((e: string) => e !== "Contact" && e !== "Kontakt").map((e: string, index: number) => (
                   <div
                     className="pb-1 text-neutral-400 border-b-2 border-slate-200 w-full flex justify-end"
                     key={index}
                   >
                     <Link
                       href={
-                        bullet === "Home"
-                          ? "/"
-                          : bullet === "Über Uns"
-                            ? "/about/"
-                            : `/${bullet.toLowerCase().replace(/\s+/g, "-")}/`
+                        e === "Home"
+                          ? `/${locale}/`
+                          : e === "Über Uns" || e === "About Us"
+                            ? `/${locale}/about/`
+                            : `/${locale}/${e.toLowerCase().replace(/\s+/g, "-")}/`
                       }
                       className="text-right !text-charcoalDark"
                     >
-                      {bullet}
+                      {e}
                     </Link>
                   </div>
                 ))}
