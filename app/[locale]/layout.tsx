@@ -7,6 +7,7 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/app/i18n/routing";
 import ScrollToTopBtn from "../components/buttons/ScrollToTopBtn";
 import { type Locale } from "@/app/utils/paths";
+import { Metadata } from "next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,6 +24,11 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.hotelminds.io"),
+  // no alternates.canonical here: a canonical in the layout is inherited by every page
+};
 
 const ORG_DESCRIPTION: Record<Locale, string> = {
   en: "Hotel consulting company in Munich for independent hotels: revenue management, pricing, booking platforms (OTAs) such as Booking.com and Expedia, direct sales, and the commercial setup of new hotels before opening.",
