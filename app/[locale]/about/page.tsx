@@ -51,15 +51,14 @@ export default async function page() {
         </div>
       </section>
       <section className="px-4 md:px-16 lg:px-32 pt-12 lg:pt-32 xl:pt-48">
-        <h1>{servicesData.headline}</h1>
+        <h2>{servicesData.headline}</h2>
         <article className="grid md:grid-cols-2 gap-4 md:gap-8 pt-8 max-w-6xl">
           {servicesData.bullets.map((service: ServiceBullet, index: number) => (
             <div key={index}>
               <div className="flex gap-4 items-start">
                 <TrendingUp className="shrink-0 text-gold" size={32} />
-                <h2>{service.header}</h2>
+                <h3>{service.header}</h3>
               </div>
-
               <p className={`max-w-md`}>{service.text}</p>
             </div>
           ))}
@@ -69,7 +68,7 @@ export default async function page() {
         <article className="flex flex-col lg:flex-row gap-12">
           <div className="px-4 md:px-0">
             {" "}
-            <h1 className="max-w-3xl">{founderData.headline}</h1>
+            <h2 className="max-w-3xl">{founderData.headline}</h2>
             <div className="max-w-2xl flex flex-col gap-4">
               <p>{founderData.text_1}</p>
               <p>{founderData.text_2}</p>
@@ -93,9 +92,9 @@ export default async function page() {
       </section>
       {/* final cta */}
       <section className="px-4 md:px-16 lg:px-32 pb-32 py-16 lg:py-32 xl:pt-48 xl:pb-64 flex flex-col">
-        <h1 className="lg:!text-5xl/14 !tracking-tight md:max-w-3xl">
+        <h2 className="lg:!text-5xl/14 !tracking-tight md:max-w-3xl">
           {finalCtaData.headline}
-        </h1>
+        </h2>
         <div className="md:pt-12 flex flex-col md:flex-row justify-between items-start gap-8 md:gap-32 lg:gap-40 max-w-5xl">
           <p className="max-w-xl">{finalCtaData.text}</p>
           <ContactBtn className="md:w-64" />

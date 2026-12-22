@@ -41,9 +41,9 @@ export default async function TermsPage() {
 
       {termSections.map((section: TermSection) => (
         <section key={section.section} className="mb-8 max-w-4xl">
-          <h2>
+          <h3>
             {section.section}. {section.title}
-          </h2>
+          </h3>
 
           <ol className="list-decimal pl-6 space-y-2">
             {section.clauses.map((clause, index) => (

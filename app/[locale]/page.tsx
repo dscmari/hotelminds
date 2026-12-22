@@ -72,10 +72,10 @@ export default async function Home() {
       <section className="bg-charcoalDark text-offwhite p-4 py-24 md:p-16 md:py-32 lg:p-32 dark:pb-0 scroll-mt-24">
         <div className="flex flex-col xl:flex-row xl:items-start xl:gap-32">
           <div className="flex-1 flex flex-col items-start gap-4">
-            <h2 className="!mb-0">{serviceData.subheader}</h2>
-            <h1 className="lg:!text-5xl/14 !tracking-tight">
+            <h3 className="!mb-0">{serviceData.subheader}</h3>
+            <h2 className="lg:!text-5xl/14 !tracking-tight">
               {serviceData.headlineExistingHotel}
-            </h1>
+            </h2>
             <p className="lg:text-base/8">{serviceData.intro}</p>
             <ExistingHotelBtn className="hidden xl:flex mx-auto lg:mx-0 bg-gold mt-8 dark:!bg-gold" />
           </div>
@@ -86,7 +86,7 @@ export default async function Home() {
                 <div key={bullet.header} className="flex flex-col gap-4">
                   <div className="flex gap-4 lg:flex-col">
                     {Icon && <Icon />}
-                    <h2>{bullet.header}</h2>
+                    <h3>{bullet.header}</h3>
                   </div>
                   <p className="text-base/8">{bullet.text}</p>
                 </div>
@@ -99,10 +99,10 @@ export default async function Home() {
       {/* services 2 accordeon*/}
       <section className="px-4 md:px-16 lg:px-32 pt-16 md:pt-32 xl:pt-48">
         <div className="flex flex-col gap-4">
-          <h2 className="!mb-0">{serviceData.subheader}</h2>
-          <h1 className="lg:!text-5xl/14 !tracking-tight">
+          <h3 className="!mb-0">{serviceData.subheader}</h3>
+          <h2 className="lg:!text-5xl/14 !tracking-tight">
             {serviceData.headlinePreOpening}
-          </h1>
+          </h2>
           <p className="max-w-2xl font-light">{serviceBullets[4].text}</p>
         </div>
         <div className="mt-12 lg:mt-16 xl:mt-24">
@@ -125,10 +125,8 @@ export default async function Home() {
       {/* about */}
       <section className=" px-4 md:px-16 lg:px-32 pt-16 md:pt-32 xl:pt-48">
         <div className="lg:border-b-1 border-slate-300 pb-12">
-          <div className="">
-            <h2 className="!mb-4">{aboutSectionTwo.headline}</h2>
-          </div>
-          <h1 className="max-w-5xl">{aboutSectionTwo.intro}</h1>
+          <h3 className="!mb-4">{aboutSectionTwo.headline}</h3>
+          <h2 className="max-w-5xl">{aboutSectionTwo.intro}</h2>
         </div>
         <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-24 lg:mt-24">
           <div className="flex-1">
@@ -152,18 +150,16 @@ export default async function Home() {
                   </div>
                 </div>
               ))}
-              <AboutBtn
-                className="bg-gold text-center mt-8"
-              />
+              <AboutBtn className="bg-gold text-center mt-8" />
             </div>
           </div>
         </div>
       </section>
       {/* final cta */}
       <section className="px-4 md:px-16 lg:px-32 pt-16 pb-32 md:py-32 xl:py-48flex flex-col">
-        <h1 className="lg:!text-5xl/14 !tracking-tight md:max-w-3xl">
+        <h2 className="lg:!text-5xl/14 !tracking-tight md:max-w-3xl">
           {finalCta("headline")}
-        </h1>
+        </h2>
         <div className="md:pt-12 flex flex-col md:flex-row justify-between items-start gap-8 md:gap-32 lg:gap-40 max-w-5xl">
           <p className="max-w-xl">{finalCta("text")}</p>
           <ContactBtn className="md:w-64 dark:bg-gold" />

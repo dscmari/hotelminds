@@ -21,7 +21,7 @@ export default async function Page() {
       <h1 className="">{t("headline")}</h1>
       {sections.map((section) => (
         <section key={section.header}>
-          <h2>{section.header}</h2>
+          <h3>{section.header}</h3>
           {section.lines.map((line) => (
             <p key={line}>{line}</p>
           ))}

@@ -27,7 +27,7 @@ export default async function Page() {
         <h1 className="">{t("headline")}</h1>
         {/* controller */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{controller.headline}</h2>
+          <h3 className="!mb-0">{controller.headline}</h3>
           <p>{controller.intro}</p>
           <div>
             {controller.infos.map((e: string, index: number) => (
@@ -37,7 +37,7 @@ export default async function Page() {
         </article>
         {/* hosting */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{hosting.headline}</h2>
+          <h3 className="!mb-0">{hosting.headline}</h3>
           <div className="flex flex-col gap-2">
             {hosting.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -46,7 +46,7 @@ export default async function Page() {
         </article>
         {/* contact */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{contact.headline}</h2>
+          <h3 className="!mb-0">{contact.headline}</h3>
           <div className="flex flex-col gap-2">
             {contact.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -55,7 +55,7 @@ export default async function Page() {
         </article>
         {/* whatsapp */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{whatsapp.headline}</h2>
+          <h3 className="!mb-0">{whatsapp.headline}</h3>
           <div className="flex flex-col gap-2">
             {whatsapp.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -64,7 +64,7 @@ export default async function Page() {
         </article>
         {/* calendly */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{calendly.headline}</h2>
+          <h3 className="!mb-0">{calendly.headline}</h3>
           <div className="flex flex-col gap-2">
             {calendly.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -73,7 +73,7 @@ export default async function Page() {
         </article>
         {/* cookies */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{cookies.headline}</h2>
+          <h3 className="!mb-0">{cookies.headline}</h3>
           <div className="flex flex-col gap-2">
             {cookies.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -82,7 +82,7 @@ export default async function Page() {
         </article>
         {/* analytics */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{analytics.headline}</h2>
+          <h3 className="!mb-0">{analytics.headline}</h3>
           <div className="flex flex-col gap-2">
             {analytics.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -91,7 +91,7 @@ export default async function Page() {
         </article>
         {/* storage */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{storage.headline}</h2>
+          <h3 className="!mb-0">{storage.headline}</h3>
           <div className="flex flex-col gap-2">
             {storage.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>
@@ -100,7 +100,7 @@ export default async function Page() {
         </article>
         {/* rights */}
         <article className="flex flex-col gap-4">
-          <h2 className="!mb-0">{rights.headline}</h2>
+          <h3 className="!mb-0">{rights.headline}</h3>
           <div className="flex flex-col gap-2">
             {rights.text.map((e: string, index: number) => (
               <p key={index}>{e}</p>

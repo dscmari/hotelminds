@@ -13,10 +13,10 @@ export default function ThreePhaseLayout({ className, data }: Props) {
   return (
     <div className={`${className}`}>
       <div className="flex flex-col gap-4">
-        <h2 className="!mb-0">{subheader}</h2>
-        <h1 className="max-w-2xl">
+        <h3 className="!mb-0">{subheader}</h3>
+        <h2 className="max-w-2xl">
           {headline}
-        </h1>
+        </h2>
       </div>
       <div className="grid lg:grid-cols-3 gap-y-4 lg:gap-y-0 lg:gap-x-16 lg:-mt-16">
         <div className="hidden lg:block"></div>
@@ -26,7 +26,7 @@ export default function ThreePhaseLayout({ className, data }: Props) {
           <div className="mt-8 lg:relative">
             <div className="flex gap-4 ">
               <Trophy className="text-offwhite shrink-0" />
-              <h2>{steps[2].title}</h2>
+              <h3>{steps[2].title}</h3>
             </div>
             <div className="lg:absolute flex flex-col gap-2 mt-2">
               {steps[2].bullets.map(
@@ -46,7 +46,7 @@ export default function ThreePhaseLayout({ className, data }: Props) {
           <div className="mt-8 lg:relative">
             <div className="flex gap-4 ">
               <SquarePen className="text-offwhite shrink-0" />
-              <h2>{steps[1].title}</h2>
+              <h3>{steps[1].title}</h3>
             </div>
             <div className="lg:absolute flex flex-col gap-2 mt-2">
               {steps[1].bullets.map(
@@ -66,7 +66,7 @@ export default function ThreePhaseLayout({ className, data }: Props) {
           <div className="mt-8">
             <div className="flex gap-4 ">
               <Zap className="text-offwhite shrink-0" />
-              <h2>{steps[0].title}</h2>
+              <h3>{steps[0].title}</h3>
             </div>
             <div className="flex flex-col gap-2 mt-2">
               {steps[0].bullets.map(

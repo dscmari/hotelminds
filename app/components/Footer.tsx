@@ -36,10 +36,10 @@ export default function Footer({ className }: Props) {
       >
         <div className="flex flex-col md:flex-row gap-8 md:gap-24 xl:gap-32 lg:border-b-1 border-slate-300 lg:pb-32">
           <div className="flex-1 flex flex-col gap-4">
-            <h2 className="!mb-0">{footerData.contact.subheader}</h2>
-            <h1 className="lg:!text-5xl !tracking-tight">
+            <h3 className="!mb-0">{footerData.contact.subheader}</h3>
+            <h2 className="lg:!text-5xl !tracking-tight">
               {footerData.contact.headline}
-            </h1>
+            </h2>
             <p className="max-w-sm">{footerData.contact.intro}</p>
             <ContactBtn className="md:w-64 mt-8" />
           </div>

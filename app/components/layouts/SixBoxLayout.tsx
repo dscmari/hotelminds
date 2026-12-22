@@ -47,7 +47,7 @@ export default function SixBoxLayout({className, boxes}: Props) {
             >
               <div className="flex flex-col dark:text-offwhite">
                 {e.icon}
-                <h2 className="pt-4">{e.header}</h2>
+                <h3 className="pt-4">{e.header}</h3>
                 <p className="lg:text-sm">{e.text}</p>
               </div>
 

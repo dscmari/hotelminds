@@ -97,8 +97,8 @@ export default async function page({
       <section className="px-4 md:px-16 lg:pl-32 lg:pr-8 xl:px-32 pt-16 md:pt-32 flex flex-col lg:flex-row gap-8 md:gap-16 lg:gap-8 xl:gap-16 2xl:gap-32">
         <article className="max-w-xl flex flex-col justify-between">
           <div>
-            <h2>{servicesData.subheadline}</h2>
-            <h1>{servicesData.headline}</h1>
+            <h3>{servicesData.subheadline}</h3>
+            <h2>{servicesData.headline}</h2>
             <p className="lg:pt-4">{servicesData.bullets[0].text}</p>
           </div>
           <ContactBtn className="hidden lg:flex md:w-64 lg:mt-12 xl:mt-0 3xl:mt-12 dark:bg-gold" />

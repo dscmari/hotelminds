@@ -22,7 +22,7 @@ export default function Process({ className, data }: Props) {
                 <span className="block text-xl">{index + 1}</span>
               </div>
               <div>
-                <h2 className="text-center">{e.title}</h2>
+                <h3 className="text-center !mb-0">{e.title}</h3>
                 <p className="pt-4 w-3/4 mx-auto text-center font-light text-sm">
                   {e.text}
                 </p>

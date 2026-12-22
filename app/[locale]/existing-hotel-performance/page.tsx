@@ -69,7 +69,7 @@ export default async function page({
     en: "Independent hotels",
     de: "Unabhängige Hotels",
   };
-  
+
   const { locale } = await params;
   const l = locale as Locale;
 
@@ -126,8 +126,8 @@ export default async function page({
       </section>
       {/* process */}
       <section className="pt-16 px-4 md:px-16 md:pt-32 xl:pt-48 lg:px-32">
-        <h2>{processData.subheader}</h2>
-        <h1 className="">{processData.headline}</h1>
+        <h3>{processData.subheader}</h3>
+        <h2>{processData.headline}</h2>
         <Process data={processData} />
       </section>
       {/* final cta */}

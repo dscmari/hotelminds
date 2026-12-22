@@ -18,30 +18,24 @@ export default function ServicesOverview({
       <article className="flex items-start justify-between">
         <div className="">
           <div className="flex-1">
-            <h2>{data.subheadline}</h2>
-            <h1 className="max-w-2xl">{data.headline}</h1>
+            <h3>{data.subheadline}</h3>
+            <h2 className="max-w-2xl">{data.headline}</h2>
           </div>
           <p className="max-w-2xl flex-1">{data.intro}</p>
         </div>
       </article>
-
       <div className="grid md:grid-cols-3 gap-8 pt-8 lg:pt-12 xl:pt-16">
         {data.bullets.map((bullet, index) => (
           <div key={index} className={`max-w-lg`}>
             <div className="flex items-start gap-2">
               <Diamond className="shrink-0 text-gold mt-1" size={16} />
-              <h2 className="">{bullet.header}</h2>
+              <h3 className="">{bullet.header}</h3>
             </div>
-
             <p className="ml-6">{bullet.text}</p>
           </div>
         ))}
       </div>
-      {contactBtn && (
-        <ContactBtn
-          className="lg:hidden mt-8 md:mt-16"
-        />
-      )}
+      {contactBtn && <ContactBtn className="lg:hidden mt-8 md:mt-16" />}
     </div>
   );
 }

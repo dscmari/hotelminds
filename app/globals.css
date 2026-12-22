@@ -36,37 +36,31 @@ body {
 
 h1,
 h2,
+h3,
 button {
   font-family: var(--font-geist-sans), "sans-serif";
   font-weight: 700;
 }
 
-h1 {
+h1, h2 {
   font-size: 1.5rem;
   line-height: 1.333;
   margin-bottom: 1rem;
   letter-spacing: 0.025em;
 }
 
-h1 {
-  font-size: 1.5rem;
-  line-height: 1.333;
-  margin-bottom: 1rem;
-  letter-spacing: 0.025em;
+h3 {
+  font-size: 1.25rem; /*text-xl*/
+  line-height: calc(1.75 / 1.25);
+  margin-bottom: 0.5rem;
 }
 
 @media (min-width: 768px) {
-  h1 {
+  h1, h2 {
     font-size: 3rem;
     line-height: 3.5rem;
     letter-spacing: -0.025em;
   }
-}
-
-h2 {
-  font-size: 1.25rem; /*text-xl*/
-  line-height: calc(1.75 / 1.25);
-  margin-bottom: 0.5rem;
 }
 
 p,
@@ -156,7 +150,7 @@ span:nth-child(3) {
 }
 
 /* impressum */
-.imprint h2{
+.imprint h3 {
   padding-top: 1rem;
 }
 
@@ -173,7 +167,9 @@ span:nth-child(3) {
   h2,
   h3,
   p,
-  span, a, li {
+  span,
+  a,
+  li {
     color: var(--color-offwhite) !important;
   }
 }
