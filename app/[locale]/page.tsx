@@ -139,13 +139,13 @@ export default async function Home() {
             />
           </div>
           <div className="flex-1">
-            <h2 className="lg:max-w-xl">{aboutSectionTwo.bulletHeadline}</h2>
+            <h3 className="lg:max-w-xl">{aboutSectionTwo.bulletHeadline}</h3>
             <div className="flex flex-col gap-4 mt-8">
               {aboutSectionTwo.bullets.map((e: AboutBullet, index: number) => (
                 <div key={index} className="flex items-start gap-4">
                   <CircleCheckBig className="text-gold shrink-0 mt-0.5" />
                   <div>
-                    <h2>{e.header}</h2>
+                    <h3>{e.header}</h3>
                     <span>{e.text}</span>
                   </div>
                 </div>
